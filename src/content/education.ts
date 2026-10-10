@@ -11,7 +11,7 @@ export const education: Education[] = [
     institution: "MIT - Massachusetts Institute of Technology",
     period: "2026 — 2027",
     description:
-      'Focused on reinforcement learning methods. Supervisor: Gioele Zardini.',
+      'Focused on multi-agent orchestration for language models. Supervisor: Gioele Zardini.',
   },
   {
     degree: "Visiting Researcher",
