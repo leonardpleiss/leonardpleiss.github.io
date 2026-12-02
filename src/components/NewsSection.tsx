@@ -212,7 +212,7 @@ const NewsSection = () => {
   const hidden = sorted.length - INITIAL_COUNT;
 
   return (
-    <section id="news" className="py-16">
+    <section id="news" className="pt-4 pb-16">
       <div className="max-w-5xl mx-auto px-6">
         <FadeIn>
           <h2 className="section-heading">News</h2>
