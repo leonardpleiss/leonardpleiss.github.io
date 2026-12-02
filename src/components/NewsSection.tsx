@@ -17,7 +17,7 @@ import FadeIn from "./FadeIn";
 
 /** Number of items shown before "Show older news". */
 const INITIAL_COUNT = 4;
-/** News younger than this is highlighted as recent (unless `highlight` is set). */
+/** Only the newest item is highlighted as recent, and only while it is younger than this (unless `highlight` is set). */
 const RECENT_DAYS = 90;
 
 /** Category label, icon and text colour per news type. */
@@ -45,8 +45,9 @@ const formatDate = (date: string) => {
   });
 };
 
-const isRecent = (item: NewsItem) => {
+const isRecent = (item: NewsItem, isNewest: boolean) => {
   if (item.highlight !== undefined) return item.highlight;
+  if (!isNewest) return false;
   const ageDays = (Date.now() - parseDate(item.date).parsed.getTime()) / 86_400_000;
   return ageDays <= RECENT_DAYS;
 };
@@ -109,7 +110,7 @@ const NewsLinks = ({ item }: { item: NewsItem }) =>
 const NewsCard = ({ item, index }: { item: NewsItem; index: number }) => {
   const type = TYPES[item.type];
   const TypeIcon = type.icon;
-  const recent = isRecent(item);
+  const recent = isRecent(item, index === 0);
 
   const contentRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
