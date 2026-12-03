@@ -20,7 +20,7 @@ export const projects: Project[] = [
     venue: "Conference on Neural Information Processing Systems",
     paper: "https://arxiv.org/abs/2603.29501",
     github: "https://github.com/leonardpleiss/TARL",
-    image: "",
+    image: "/gifs/tarl.gif",
     year: "2026",
   },
   
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     venue: "Conference on Neural Information Processing Systems",
     paper: "https://arxiv.org/abs/2601.16823",
     github: "https://github.com/leonardpleiss/chess_llm_generalization",
-    image: "",
+    image: "/gifs/chess_llm.gif",
     year: "2026",
   },
   
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     venue: "Reinforcement Learning Conference",
     paper: "https://arxiv.org/abs/2603.06252",
     github: "https://github.com/leonardpleiss/sme-rl",
-    image: "",
+    image: "/gifs/sme.gif",
     year: "2026",
   },
   
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     venue: "International Conference on Learning Representations",
     paper: "https://arxiv.org/abs/2506.18482",
     github: "https://github.com/leonardpleiss/ReaPER",
-    image: "",
+    image: "/gifs/reaper.gif",
     year: "2026",
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     venue: "",
     paper: "https://arxiv.org/abs/2610.02366",
     github: "",
-    image: "",
+    image: "/gifs/codesign.gif",
     year: "2026",
   },
 ];
