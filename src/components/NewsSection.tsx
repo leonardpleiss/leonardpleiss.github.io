@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Award,
@@ -112,31 +112,20 @@ const NewsCard = ({ item, index }: { item: NewsItem; index: number }) => {
   const TypeIcon = type.icon;
   const recent = isRecent(item, index === 0);
 
-  const contentRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
-  const [imageHeight, setImageHeight] = useState<number | null>(null);
 
-  // On wider screens the image is exactly as tall as the (collapsed) text block next to it.
-  // Measured rather than done in CSS, since the headline may wrap and the "Read more" toggle may appear.
+  // Show "Read more" only when the collapsed text is actually clamped.
   useLayoutEffect(() => {
-    const content = contentRef.current;
     const text = textRef.current;
-    if (!content || !text || expanded) return;
-    const measure = () => {
-      setOverflows(text.scrollHeight > text.clientHeight + 1);
-      setImageHeight(content.offsetHeight);
-    };
+    if (!text || expanded) return;
+    const measure = () => setOverflows(text.scrollHeight > text.clientHeight + 1);
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(content);
+    observer.observe(text);
     return () => observer.disconnect();
   }, [expanded]);
-
-  const imageStyle = imageHeight
-    ? ({ "--news-img-h": `${imageHeight}px` } as CSSProperties)
-    : undefined;
 
   return (
     <FadeIn delay={Math.min(index, 3) * 0.08}>
@@ -148,22 +137,21 @@ const NewsCard = ({ item, index }: { item: NewsItem; index: number }) => {
         }`}
       >
         <div
-          style={imageStyle}
-          className="shrink-0 w-full aspect-[5/4] sm:h-[var(--news-img-h,7rem)] sm:w-auto rounded-md overflow-hidden border border-border bg-secondary"
+          className="shrink-0 w-full sm:w-36 aspect-[5/4] rounded-md overflow-hidden border border-border bg-secondary"
         >
           {item.image ? (
             <img
               src={imageSrc(item.image)}
               alt=""
               loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <FallbackTile item={item} />
           )}
         </div>
 
-        <div ref={contentRef} className="flex flex-col min-w-0 flex-1">
+        <div className="flex flex-col min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-h-6 text-[11px] font-semibold uppercase tracking-wider">
               <span className={`inline-flex items-center gap-1.5 ${type.color}`}>

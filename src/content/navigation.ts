@@ -4,7 +4,6 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: "About", href: "#about" },
   { label: "News", href: "#news" },
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },

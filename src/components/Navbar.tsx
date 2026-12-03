@@ -39,11 +39,11 @@ const Navbar = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             onClick={() => handleClick("#about")}
-            className="text-3xl font-display tracking-wide text-foreground"
+            className="text-3xl font-display tracking-wide text-foreground whitespace-nowrap"
           >
             {profile.name}
           </button>
@@ -71,7 +71,7 @@ const Navbar = () => {
           </TooltipProvider>
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden min-[860px]:flex items-center gap-8 shrink-0">
           <ul className="flex items-center gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -93,7 +93,7 @@ const Navbar = () => {
           </button>
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 min-[860px]:hidden">
           <button
             onClick={toggleTheme}
             className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
@@ -112,7 +112,7 @@ const Navbar = () => {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-background border-b border-border px-6 pb-4">
+        <div className="min-[860px]:hidden bg-background border-b border-border px-6 pb-4">
           <ul className="flex flex-col gap-3">
             {navItems.map((item) => (
               <li key={item.href}>
